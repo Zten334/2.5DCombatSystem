@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dburn85r06xvb"]
+
+[ext_resource type="Script" uid="uid://bw7l00qwsbfqt" path="res://core/ui/e_s_ui_player.gd" id="1_2n0og"]
+[ext_resource type="Texture2D" uid="uid://doc3hy1ak3o7b" path="res://assets/ui/32x32-Tilesheet.png" id="1_pnvsi"]
+[ext_resource type="Texture2D" uid="uid://bj16wsdrmrjro" path="res://assets/FREE_Knight 2D Pixel Art v1.2/Sprites/IDLE.png" id="2_m6p3d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6p3d"]
+atlas = ExtResource("1_pnvsi")
+region = Rect2(102, 172, 84, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n0og"]
+atlas = ExtResource("1_pnvsi")
+region = Rect2(199, 176, 82, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agypb"]
+atlas = ExtResource("2_m6p3d")
+region = Rect2(607.11707, 52, 17.83789, 14.679375)
+
+[node name="PlayerUi" type="Control" unique_id=557500649]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2n0og")
+
+[node name="HpBar" type="TextureRect" parent="." unique_id=460912855]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_top = 0.066
+anchor_right = 0.082
+anchor_bottom = 0.066
+offset_left = -0.44000244
+offset_top = -35.28
+offset_right = 598.56
+offset_bottom = -0.27999878
+texture = SubResource("AtlasTexture_m6p3d")
+
+[node name="HPBarProgress" type="TextureProgressBar" parent="HpBar" unique_id=1660632165]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.79300004
+anchor_right = 0.14
+anchor_bottom = 0.79300004
+offset_left = -0.099998474
+offset_top = -19.754997
+offset_right = 427.14
+offset_bottom = 0.0060195923
+grow_vertical = 0
+nine_patch_stretch = true
+texture_progress = SubResource("AtlasTexture_2n0og")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=82553024]
+layout_mode = 0
+offset_right = 152.0
+offset_bottom = 149.0
+
+[node name="Profile" type="TextureRect" parent="HBoxContainer" unique_id=1345738687]
+layout_mode = 2
+texture = SubResource("AtlasTexture_agypb")
+expand_mode = 2

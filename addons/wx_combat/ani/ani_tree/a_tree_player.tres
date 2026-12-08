@@ -116,4 +116,4 @@ states/a_lib_cb_nor_test_run/position = Vector2(340.35144, 183.2857)
 states/air_loco/node = SubResource("AnimationNodeBlendSpace1D_qy6ns")
 states/air_loco/position = Vector2(659.4586, 39.945923)
 transitions = ["Start", "a_lib_cb_nor_test_idle", SubResource("AnimationNodeStateMachineTransition_3667e"), "a_lib_cb_nor_test_idle", "a_lib_cb_nor_test_run", SubResource("AnimationNodeStateMachineTransition_7w2pl"), "a_lib_cb_nor_test_run", "a_lib_cb_nor_test_idle", SubResource("AnimationNodeStateMachineTransition_qmc33"), "Ability", "a_lib_cb_nor_test_idle", SubResource("AnimationNodeStateMachineTransition_rf03t"), "a_lib_cb_nor_test_idle", "a_lib_cb_nor_test_death", SubResource("AnimationNodeStateMachineTransition_1fbl8"), "a_lib_cb_nor_test_death", "End", SubResource("AnimationNodeStateMachineTransition_38voc"), "a_lib_cb_nor_test_idle", "air_loco", SubResource("AnimationNodeStateMachineTransition_cr0u0"), "air_loco", "a_lib_cb_nor_test_idle", SubResource("AnimationNodeStateMachineTransition_qy6ns")]
-graph_offset = Vector2(93.45862, -155.42589)
+graph_offset = Vector2(-204.54138, -160.42589)

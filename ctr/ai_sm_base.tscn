@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpieqthvhklw8"]
+
+[ext_resource type="Script" uid="uid://cq5bjbnwo8u5f" path="res://core/ctr/ai_sm_s.gd" id="1_4jl45"]
+[ext_resource type="Resource" uid="uid://drvvinhbj0haa" path="res://res/ai/ai_bb_r_enemy.tres" id="2_2hutn"]
+[ext_resource type="Script" uid="uid://nv4v4nj5gkhm" path="res://core/ctr/states/ai_s_s_idle.gd" id="3_ow1go"]
+[ext_resource type="Script" uid="uid://cqmigyxy3j5rb" path="res://core/ctr/states/ai_s_s_chase.gd" id="4_2hutn"]
+[ext_resource type="Script" uid="uid://5cyed32gc8x8" path="res://core/ctr/states/ai_s_s_attack.gd" id="5_ow1go"]
+[ext_resource type="Script" uid="uid://logt3atbascs" path="res://core/ctr/states/ai_s_s_reset.gd" id="6_q742m"]
+
+[node name="AIStateMachine" type="Node" unique_id=586939546]
+script = ExtResource("1_4jl45")
+black_board = ExtResource("2_2hutn")
+
+[node name="Idle" type="Node" parent="." unique_id=2028673093]
+script = ExtResource("3_ow1go")
+
+[node name="WanderTimer" type="Timer" parent="Idle" unique_id=68909213]
+
+[node name="StayTimer" type="Timer" parent="Idle" unique_id=1331042996]
+
+[node name="Chase" type="Node" parent="." unique_id=1242107228]
+script = ExtResource("4_2hutn")
+
+[node name="Attack" type="Node" parent="." unique_id=1426471003]
+script = ExtResource("5_ow1go")
+
+[node name="Reset" type="Node" parent="." unique_id=1269605204]
+script = ExtResource("6_q742m")
+
+[node name="ResetTimer" type="Timer" parent="Reset" unique_id=1663733225]
+one_shot = true

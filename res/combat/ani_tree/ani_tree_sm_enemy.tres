@@ -1,0 +1,60 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://ciym01x6kvxw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ni0ta"]
+animation = &"enemy_anim/Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8obv6"]
+animation = &"enemy_anim/Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v5ei8"]
+animation = &"enemy_anim/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jp4in"]
+animation = &"enemy_anim/Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ge78r"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lnkdj"]
+advance_mode = 2
+advance_expression = "chara_body.movement_state == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u7ixa"]
+advance_mode = 2
+advance_expression = "chara_body.movement_state == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wstfp"]
+advance_mode = 2
+advance_expression = "combat_state == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ni0ta"]
+advance_mode = 2
+advance_expression = "combat_state == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8obv6"]
+advance_mode = 2
+advance_expression = "combat_state == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v5ei8"]
+advance_mode = 2
+advance_expression = "combat_state == 2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jp4in"]
+advance_mode = 2
+advance_expression = "combat_state == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_va3bh"]
+advance_mode = 2
+advance_expression = "combat_state == 2"
+
+[resource]
+states/enemy_anim_Attack/node = SubResource("AnimationNodeAnimation_ni0ta")
+states/enemy_anim_Attack/position = Vector2(519.99994, -11.261141)
+states/enemy_anim_Hurt/node = SubResource("AnimationNodeAnimation_8obv6")
+states/enemy_anim_Hurt/position = Vector2(508.00003, 203.14285)
+states/enemy_anim_Idle/node = SubResource("AnimationNodeAnimation_v5ei8")
+states/enemy_anim_Idle/position = Vector2(415.7143, 98.46938)
+states/enemy_anim_Walk/node = SubResource("AnimationNodeAnimation_jp4in")
+states/enemy_anim_Walk/position = Vector2(643.1429, 100.67347)
+transitions = ["Start", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_ge78r"), "enemy_anim_Idle", "enemy_anim_Walk", SubResource("AnimationNodeStateMachineTransition_lnkdj"), "enemy_anim_Walk", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_u7ixa"), "enemy_anim_Idle", "enemy_anim_Attack", SubResource("AnimationNodeStateMachineTransition_wstfp"), "enemy_anim_Attack", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_ni0ta"), "enemy_anim_Hurt", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_8obv6"), "enemy_anim_Idle", "enemy_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_v5ei8"), "enemy_anim_Walk", "enemy_anim_Attack", SubResource("AnimationNodeStateMachineTransition_jp4in"), "enemy_anim_Walk", "enemy_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_va3bh")]
+graph_offset = Vector2(166, -58)

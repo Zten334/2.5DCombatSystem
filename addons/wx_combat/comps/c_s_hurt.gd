@@ -1,5 +1,5 @@
 extends Area3D
-class_name HurtComp
+class_name HurtCompDis
 
 
 #region HURT_TIMER 受伤逻辑

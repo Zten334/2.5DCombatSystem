@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bpieicuxer37w"]
+
+[ext_resource type="Script" uid="uid://b5mj3vvqy0qkm" path="res://core/entility/e_s_chara.gd" id="1_253rb"]
+[ext_resource type="Script" uid="uid://bc6hgtfuj5u38" path="res://core/comp/c_s_motion_body.gd" id="1_lacij"]
+[ext_resource type="SpriteFrames" uid="uid://d2ku1r3r5cudp" path="res://ani/sp_enemy.tres" id="2_c20ck"]
+[ext_resource type="Script" uid="uid://bn7qojiuca8ks" path="res://core/comp/c_s_stats.gd" id="2_dgv2h"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://ciym01x6kvxw" path="res://res/combat/ani_tree/ani_tree_sm_enemy.tres" id="2_vuxxv"]
+[ext_resource type="Script" uid="uid://dn76uiapfmhh0" path="res://core/comp/c_s_version.gd" id="2_yaw2o"]
+[ext_resource type="Script" uid="uid://scgi4hktmyx1" path="res://core/comp/c_s_combat.gd" id="3_432xy"]
+[ext_resource type="Resource" uid="uid://dnv27cjwh4laf" path="res://res/combat/stats/r_enemy.tres" id="4_goa6u"]
+[ext_resource type="Script" uid="uid://dvia65opg5gu2" path="res://core/comp/c_s_attack.gd" id="7_xvxxg"]
+[ext_resource type="Script" uid="uid://c5ui08utd0ay7" path="res://core/comp/c_s_hurt.gd" id="8_goa6u"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_253rb"]
+radius = 0.26108778
+
+[sub_resource type="Animation" id="Animation_c20ck"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_253rb"]
+_data = {
+&"RESET": SubResource("Animation_c20ck")
+}
+
+[sub_resource type="Animation" id="Animation_lacij"]
+resource_name = "Attack_1"
+length = 0.6666667
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.40000004, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackComp")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.23333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_check_hit"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CombatComp")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"to_idle"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_253rb"]
+resource_name = "Hurt"
+length = 0.26666668
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CombatComp")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"to_idle"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a5mpc"]
+resource_name = "Idle"
+length = 0.53333336
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_cmpcw"]
+resource_name = "Run"
+length = 0.26666668
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c20ck"]
+_data = {
+&"Attack": SubResource("Animation_lacij"),
+&"Hurt": SubResource("Animation_253rb"),
+&"Idle": SubResource("Animation_a5mpc"),
+&"Walk": SubResource("Animation_cmpcw")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dgv2h"]
+size = Vector3(7.0411377, 2.8917236, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vuxxv"]
+size = Vector3(1.0195373, 1, 1)
+
+[node name="Enemy" type="Node3D" unique_id=1755488895]
+script = ExtResource("1_253rb")
+
+[node name="CombatComp" type="AnimationTree" parent="." unique_id=1900718169]
+root_node = NodePath("../MotionBody")
+tree_root = ExtResource("2_vuxxv")
+anim_player = NodePath("../MotionBody/AnimatedSprite3D/AnimationPlayer")
+script = ExtResource("3_432xy")
+
+[node name="StatsComp" type="Node" parent="CombatComp" unique_id=871767339]
+script = ExtResource("2_dgv2h")
+chara_data = ExtResource("4_goa6u")
+metadata/_custom_type_script = "uid://bn7qojiuca8ks"
+
+[node name="MotionBody" type="CharacterBody3D" parent="." unique_id=681978208]
+script = ExtResource("1_lacij")
+max_speed_x = 3.0
+max_speed_z = 2.0
+metadata/_custom_type_script = "uid://bc6hgtfuj5u38"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody" unique_id=2006213143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028553128, 0.28949273, 0)
+shape = SubResource("SphereShape3D_253rb")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="MotionBody" unique_id=99864299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0003978, 0)
+pixel_size = 0.0625
+texture_filter = 0
+sprite_frames = ExtResource("2_c20ck")
+animation = &"Idle"
+frame = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MotionBody/AnimatedSprite3D" unique_id=878137437]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_253rb")
+libraries/enemy_anim = SubResource("AnimationLibrary_c20ck")
+
+[node name="VersionComp" type="Area3D" parent="MotionBody" unique_id=958722211]
+visible = false
+script = ExtResource("2_yaw2o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/VersionComp" unique_id=1733273525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6658325, 1.4733765, 0)
+shape = SubResource("BoxShape3D_dgv2h")
+
+[node name="AttackComp" type="Area3D" parent="MotionBody" unique_id=316940739]
+script = ExtResource("7_xvxxg")
+faction = 1
+strength = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/AttackComp" unique_id=1297686361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51373357, 0.5081514, 0)
+shape = SubResource("BoxShape3D_vuxxv")
+
+[node name="HurtComp" type="Area3D" parent="MotionBody" unique_id=1973812451]
+script = ExtResource("8_goa6u")
+faction = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/HurtComp" unique_id=849871260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028553128, 0.28949273, 0)
+shape = SubResource("SphereShape3D_253rb")
+
+[node name="HPAnchor" type="Marker3D" parent="MotionBody" unique_id=2079415036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9875009, 0)

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://h20tsdq0d6l8"]
+
+[ext_resource type="PackedScene" uid="uid://c4mf0jo2evrot" path="res://scenes/ecs/ecs_test.tscn" id="1_8grt2"]
+[ext_resource type="Script" uid="uid://l7das2l6ym4u" path="res://scenes/ecs/test.gd" id="1_wrcf2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sk2rq"]
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8grt2"]
+albedo_color = Color(0.31064996, 0.57, 0.171, 1)
+
+[node name="Test" type="Node3D" unique_id=1290814100 node_paths=PackedStringArray("current_player")]
+script = ExtResource("1_wrcf2")
+current_player = NodePath("BeginPos")
+
+[node name="BeginPos" parent="." unique_id=2011391258 instance=ExtResource("1_8grt2")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=369107304]
+mesh = SubResource("PlaneMesh_sk2rq")
+surface_material_override/0 = SubResource("StandardMaterial3D_8grt2")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=292652307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37903684, 1.3662381)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1702395928]
+transform = Transform3D(1, 0, 0, 0, 0.8601017, 0.51012266, 0, -0.51012266, 0.8601017, 0, 1.4411442, 0)

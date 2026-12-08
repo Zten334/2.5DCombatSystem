@@ -1,5 +1,5 @@
 extends Area3D
-class_name AttackComp
+class_name AttackCompDis
 
 
 #region HITCHECK_BOX 攻击检测盒
@@ -34,7 +34,7 @@ func flip(right) -> void:
 
 const AttackType = AttackResource.AttackType
 
-var attack_index : int  = 0#普通攻击当前的派生顺序
+var attack_index : int  = 0	               #普通攻击当前的派生顺序
 
 #设置攻击信息
 #所有的时长都重新换成正向的
@@ -56,11 +56,7 @@ func set_attack_info(attack_info) -> void:
 	enter_front = false
 	over_front = false
 	over_running = false
-	
-	#print(attack_duration)
-	#print(front_time)
-	#print(hit_check_points)
-	#print(hit_points_len)
+
 
 #endregion
 

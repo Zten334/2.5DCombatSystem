@@ -1,5 +1,4 @@
 extends Node
-class_name CombatManager
 
 #先用Export，后面可以考虑改成动态加载
 

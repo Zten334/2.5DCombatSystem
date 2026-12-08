@@ -1,0 +1,469 @@
+[gd_scene format=3 uid="uid://c4mf0jo2evrot"]
+
+[ext_resource type="Script" uid="uid://bn7qojiuca8ks" path="res://core/comp/c_s_stats.gd" id="2_4id4y"]
+[ext_resource type="Script" uid="uid://dn76uiapfmhh0" path="res://core/comp/c_s_version.gd" id="2_6oh0x"]
+[ext_resource type="SpriteFrames" uid="uid://cp64ka51vo411" path="res://ani/sp_player.tres" id="2_a5mpc"]
+[ext_resource type="Script" uid="uid://scgi4hktmyx1" path="res://core/comp/c_s_combat.gd" id="2_b4v53"]
+[ext_resource type="Script" uid="uid://b5mj3vvqy0qkm" path="res://core/entility/e_s_chara.gd" id="2_cmpcw"]
+[ext_resource type="Script" uid="uid://bc6hgtfuj5u38" path="res://core/comp/c_s_motion_body.gd" id="2_rotkq"]
+[ext_resource type="Script" uid="uid://bh6uaw6jpmurb" path="res://core/tool/t_s_anim.gd" id="3_a5mpc"]
+[ext_resource type="Resource" uid="uid://cedifnfy5ve6g" path="res://res/combat/stats/r_player.tres" id="4_slu8d"]
+[ext_resource type="Script" uid="uid://dvia65opg5gu2" path="res://core/comp/c_s_attack.gd" id="7_bfigs"]
+[ext_resource type="Script" uid="uid://c5ui08utd0ay7" path="res://core/comp/c_s_hurt.gd" id="8_42ur6"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://ccpt1f8bttobs" path="res://res/combat/ani_tree/ani_tree_sm_player.tres" id="11_fqffq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3udew"]
+radius = 0.37755898
+
+[sub_resource type="Animation" id="Animation_2seyl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a5mpc"]
+_data = {
+&"RESET": SubResource("Animation_2seyl")
+}
+
+[sub_resource type="Animation" id="Animation_rotkq"]
+resource_name = "Attack_1"
+length = 0.26666668
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Attack_1"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackComp")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_check_hit"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CombatComp")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"to_idle"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_4id4y"]
+resource_name = "Attack_2"
+length = 0.3
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Attack_2"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_4xht7"]
+resource_name = "Death"
+length = 0.5
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Death"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.40000004, 0.43333337, 0.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+}
+
+[sub_resource type="Animation" id="Animation_42ur6"]
+resource_name = "Hurt"
+length = 0.26666668
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CombatComp")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"to_idle"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"reset_velocity2d"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a5mpc"]
+resource_name = "Idle"
+length = 0.53333336
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_fqffq"]
+resource_name = "Jump_Change"
+length = 0.1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Jump_Transition"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_puytk"]
+resource_name = "Jump_Fall"
+length = 0.1
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Jump_Fall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_6oh0x"]
+resource_name = "Jump_Start"
+length = 0.1
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Jump_Start"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_cmpcw"]
+resource_name = "Run"
+length = 0.26666668
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_puytk"]
+_data = {
+&"Attack_1": SubResource("Animation_rotkq"),
+&"Attack_2": SubResource("Animation_4id4y"),
+&"Death": SubResource("Animation_4xht7"),
+&"Hurt": SubResource("Animation_42ur6"),
+&"Idle": SubResource("Animation_a5mpc"),
+&"Jump_Change": SubResource("Animation_fqffq"),
+&"Jump_Fall": SubResource("Animation_puytk"),
+&"Jump_Start": SubResource("Animation_6oh0x"),
+&"Run": SubResource("Animation_cmpcw")
+}
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_puytk"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 8.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6oh0x"]
+size = Vector3(7.0411377, 2.8917236, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfigs"]
+size = Vector3(1.5643555, 1, 1)
+
+[node name="BeginPos" type="Node3D" unique_id=2011391258]
+script = ExtResource("2_cmpcw")
+
+[node name="CombatComp" type="AnimationTree" parent="." unique_id=803302689]
+root_node = NodePath("../MotionBody")
+tree_root = ExtResource("11_fqffq")
+anim_player = NodePath("../MotionBody/AnimatedSprite3D/AnimationPlayer")
+script = ExtResource("2_b4v53")
+
+[node name="StatsComp" type="Node" parent="CombatComp" unique_id=720157080]
+script = ExtResource("2_4id4y")
+chara_data = ExtResource("4_slu8d")
+
+[node name="MotionBody" type="CharacterBody3D" parent="." unique_id=1453183665 groups=["player"]]
+script = ExtResource("2_rotkq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody" unique_id=407520560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022823766, 0.36066067, 0)
+shape = SubResource("SphereShape3D_3udew")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="MotionBody" unique_id=1626377443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40983626, 0, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="MotionBody" unique_id=1615222921]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.09523475, 0)
+offset = Vector2(0, 33.975)
+pixel_size = 0.0625
+alpha_cut = 1
+texture_filter = 2
+sprite_frames = ExtResource("2_a5mpc")
+animation = &"Run"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MotionBody/AnimatedSprite3D" unique_id=59901354]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_a5mpc")
+libraries/player_anim = SubResource("AnimationLibrary_puytk")
+autoplay = &"a_lib_cb_new/test_attack_02"
+
+[node name="Camera3D" type="Camera3D" parent="MotionBody" unique_id=1090759775]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 3, 4)
+attributes = SubResource("CameraAttributesPractical_puytk")
+fov = 100.0
+
+[node name="VersionComp" type="Area3D" parent="MotionBody" unique_id=346107736]
+visible = false
+monitoring = false
+script = ExtResource("2_6oh0x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/VersionComp" unique_id=23464337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6658325, 1.4733765, 0)
+shape = SubResource("BoxShape3D_6oh0x")
+
+[node name="AttackComp" type="Area3D" parent="MotionBody" unique_id=1114948150]
+script = ExtResource("7_bfigs")
+strength = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/AttackComp" unique_id=573000524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78729993, 0.6190771, 0)
+shape = SubResource("BoxShape3D_bfigs")
+
+[node name="HurtComp" type="Area3D" parent="MotionBody" unique_id=1392761101]
+script = ExtResource("8_42ur6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MotionBody/HurtComp" unique_id=1480905070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022823766, 0.36066067, 0)
+shape = SubResource("SphereShape3D_3udew")
+
+[node name="HPAnchor" type="Marker3D" parent="MotionBody" unique_id=1061489720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4469523, 0)
+
+[node name="Node" type="Node" parent="." unique_id=1142280665 node_paths=PackedStringArray("target_chara")]
+script = ExtResource("3_a5mpc")
+target_chara = NodePath("../MotionBody")

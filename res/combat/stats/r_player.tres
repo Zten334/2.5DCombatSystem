@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://cedifnfy5ve6g"]
+
+[ext_resource type="Script" uid="uid://2472qlot5q04" path="res://core/res/r_s_chara.gd" id="1_i6wet"]
+
+[resource]
+script = ExtResource("1_i6wet")
+max_hp = 100.0
+base_attack = 20.0
+base_defense = 10.0
+base_speed = 5.0
+metadata/_custom_type_script = "uid://2472qlot5q04"

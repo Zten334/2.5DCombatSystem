@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AIBlackBoardBase" format=3 uid="uid://drvvinhbj0haa"]
+
+[ext_resource type="Script" uid="uid://duwyjgud2y2ta" path="res://core/ctr/ai_bb_r_s_base.gd" id="1_53h43"]
+
+[resource]
+script = ExtResource("1_53h43")
+chasing_distance = 10.0
+restore_time = 3.0
+metadata/_custom_type_script = "uid://duwyjgud2y2ta"

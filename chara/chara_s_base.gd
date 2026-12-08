@@ -201,9 +201,9 @@ func _faction_collision_init() -> void:
 #endregion
 
 #region /ATTACK 攻击
-@export var attack_comp : AttackComp
+@export var attack_comp : AttackCompDis
 
-const AttackPhase = AttackComp.AttackPhase
+const AttackPhase = AttackCompDis.AttackPhase
 
 var attacking_speed   #测试，攻击速度修正
 
@@ -327,9 +327,9 @@ func _body_enter_attarea(body:Node3D) -> void:
 
 #region /HURT 受伤
 
-@export var hurt_comp : HurtComp
+@export var hurt_comp : HurtCompDis
 
-const HurtType = HurtComp.HurtType
+const HurtType = HurtCompDis.HurtType
 
 var current_hurt_type : HurtType 
 

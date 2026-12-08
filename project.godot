@@ -30,11 +30,28 @@ window/size/viewport_height=1080
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/chara_ctr2.5D/plugin.cfg", "res://addons/wx_combat/plugin.cfg", "res://addons/wxstats/plugin.cfg")
+enabled=PackedStringArray("res://addons/chara_ctr2.5D/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/wx_combat/plugin.cfg", "res://addons/wxstats/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "gray",
+"res://core/": "orange",
+"res://core/comp/": "yellow",
+"res://core/ctr/": "purple",
+"res://core/entility/": "blue",
+"res://core/res/": "teal",
+"res://core/system/": "green",
+"res://core/tool/": "pink",
+"res://res/": "teal",
+"res://scenes/": "purple",
+"res://sound/": "green"
+}
 
 [global_group]
 
 player=""
+death=""
 
 [input]
 
