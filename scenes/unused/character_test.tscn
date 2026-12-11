@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3s26vjovut5s"]
 
 [ext_resource type="PackedScene" uid="uid://cpcd7xldxyvms" path="res://addons/chara_ctr2.5D/ctr/ctr_player.tscn" id="1_ewyxd"]
-[ext_resource type="Script" uid="uid://c47qu5rnjguy2" path="res://scenes/character_test.gd" id="1_iyjhf"]
+[ext_resource type="Script" uid="uid://c47qu5rnjguy2" path="res://scenes/unused/character_test.gd" id="1_iyjhf"]
 [ext_resource type="PackedScene" uid="uid://ctg0ycuw2g6f1" path="res://chara/player.tscn" id="3_sal6h"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sal6h"]

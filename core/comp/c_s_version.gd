@@ -6,18 +6,26 @@ class_name VersionComp
 var target : Node3D
 #------------------------------------------------
 
-#物体进入与退出函数
-func _on_body_entered(body:Node3D):
-	#如果碰撞体是玩家，就将目标设为它
-	if body.is_in_group(&"player"):
-		target = body
-		print("find player",body.name)
+#子组件
+#攻击组件，用于判断对方是否是自己的敌人
+@onready var attack_comp : AttackComp = $"../AttackComp"
 
-func _on_body_exited(body:Node3D):
-	#如果离开的是当前的目标，就将目标设为空
-	if body == target:
-		target = null
-		print(body.name,"has left!")
+#------------------------------------------------
+
+
+#受击组件进入与退出函数
+
+func _on_area_entered(area:Area3D) -> void:
+	if area is HurtComp:
+		#如果看到的hurtcomp与自身attackcomp的阵营不同，就将其设为目标
+		if area.faction != attack_comp.faction:
+			target = area as Node3D
+			print("find enemy ",area.owner.name)
+			
+func _on_area_exited(area:Area3D) -> void:
+	if area == target:
+		target == null
+		print(area.owner.name," has left!")
 #------------------------------------------------
 
 
@@ -26,9 +34,9 @@ func _on_body_exited(body:Node3D):
 func _ready() -> void:
 	#目标设为空
 	target = null
-	#注册物体进入信号
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	#注册区域进入信号
+	area_entered.connect(_on_area_entered)
+	area_exited.connect(_on_area_exited)
 
 func _process(delta: float) -> void:
 	pass

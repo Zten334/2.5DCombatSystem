@@ -27,9 +27,24 @@ var defense : float = 0
 #------------------------------------------------
 
 
+#buff字典
+var effects : Dictionary[EffectData,float]
+
+#------------------------------------------------
+
+
+#效果处理函数
+
+func apply_effect(delta : float) -> void:
+	for effect in effects.keys():
+		effects[effect] -= delta
+		if effects[effect] <= 0:
+			effects.erase(effect)
+			
 
 
 
+#------------------------------------------------
 
 #向UI开放的接口
 

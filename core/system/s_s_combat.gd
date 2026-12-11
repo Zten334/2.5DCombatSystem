@@ -23,7 +23,12 @@ func _excute_hit_loco(attacker : MotionBody,hitter: MotionBody,strength:float) -
 #------------------------------------------------
 
 #执行一次攻击的伤害判定
-func _excute_damage(attacker : StatsComp,hitter : StatsComp) -> void:
+func _excute_damage(attacker : AttackComp,hitter : HurtComp,is_const:bool,value:float) -> void:
+	
+	#获取数值组件
+	var attacker_stats : StatsComp = StatsLib.get_stats_comp(attacker)
+	var hitter_stats : StatsComp = StatsLib.get_stats_comp(hitter)
+	
 	#获取攻击者的攻击数值和被攻击者的防御数值
 	var damage = attacker.attack
 	var defense = hitter.defense
@@ -34,6 +39,19 @@ func _excute_damage(attacker : StatsComp,hitter : StatsComp) -> void:
 	print("damage is ",damage)
 	#应用伤害
 	hitter.hp -= damage
+#------------------------------------------------
+
+#执行一次效果应用
+func _excute_effect(attacker : AttackComp,hitter : HurtComp,effect : EffectData,duration : float) -> void:
+	
+	#获取数值组件
+	var attacker_stats : StatsComp = StatsLib.get_stats_comp(attacker)
+	var hitter_stats : StatsComp = StatsLib.get_stats_comp(hitter)
+	
+	
+	
+	
+	
 #------------------------------------------------
 
 #执行一次攻击检测
@@ -53,10 +71,6 @@ func _excute_hit(attacker:AttackComp,hitter:HurtComp,strength:float) -> void:
 		strength)
 	)
 	
-	_excute_damage(
-		attacker_chara.get_combat_comp().get_stats_comp(),
-		hitter_chara	.get_combat_comp().get_stats_comp()
-	)
 #------------------------------------------------
 
 #基本函数
@@ -69,6 +83,11 @@ func _ready() -> void:
 		attack_comp = chara.get_combat_comp().get_attack_comp()
 		#连接攻击检测信号
 		attack_comp.hit_check.connect(_excute_hit)
+		#连接效果应用信号
+		attack_comp.effect_apply.connect(_excute_effect)
+		#连接伤害运用信号
+		attack_comp.damage_apply.connect(_excute_damage)
+		
 
 
 func _process(delta: float) -> void:

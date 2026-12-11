@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bbabgflrfxvvg"]
+
+[ext_resource type="Script" uid="uid://bn7qojiuca8ks" path="res://core/comp/c_s_stats.gd" id="1_3f7q0"]
+
+[node name="Stats" type="Node" unique_id=24878774]
+script = ExtResource("1_3f7q0")
+
+[node name="test" type="Node" parent="." unique_id=2040237052]

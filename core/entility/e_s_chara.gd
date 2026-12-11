@@ -26,6 +26,7 @@ func get_combat_comp() -> CombatComp:
 	
 func get_version_comp() -> VersionComp:
 	return version_comp
+	
 #------------------------------------------------
 
 

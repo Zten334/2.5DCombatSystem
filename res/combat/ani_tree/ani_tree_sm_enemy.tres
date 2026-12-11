@@ -1,60 +1,70 @@
 [gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://ciym01x6kvxw"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ge78r"]
+animation = &"enemy_anim/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lnkdj"]
+animation = &"enemy_anim/Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_syevx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nrfio"]
+advance_mode = 2
+advance_expression = "chara_body.movement_state == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_olv8f"]
+advance_mode = 2
+advance_expression = "chara_body.movement_state == 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fhhnb"]
+states/enemy_anim_Idle/node = SubResource("AnimationNodeAnimation_ge78r")
+states/enemy_anim_Idle/position = Vector2(387.6, 99.520004)
+states/enemy_anim_Walk/node = SubResource("AnimationNodeAnimation_lnkdj")
+states/enemy_anim_Walk/position = Vector2(592.39996, 100.32)
+transitions = ["Start", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_syevx"), "enemy_anim_Idle", "enemy_anim_Walk", SubResource("AnimationNodeStateMachineTransition_nrfio"), "enemy_anim_Walk", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_olv8f")]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ni0ta"]
 animation = &"enemy_anim/Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v5ei8"]
+animation = &"enemy_anim/Death"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8obv6"]
 animation = &"enemy_anim/Hurt"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v5ei8"]
-animation = &"enemy_anim/Idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jp4in"]
-animation = &"enemy_anim/Walk"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ge78r"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lnkdj"]
-advance_mode = 2
-advance_expression = "chara_body.movement_state == 1"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u7ixa"]
-advance_mode = 2
-advance_expression = "chara_body.movement_state == 0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wstfp"]
-advance_mode = 2
-advance_expression = "combat_state == 1"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ni0ta"]
 advance_mode = 2
-advance_expression = "combat_state == 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8obv6"]
 advance_mode = 2
-advance_expression = "combat_state == 0"
+advance_expression = "combat_state == 1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v5ei8"]
 advance_mode = 2
-advance_expression = "combat_state == 2"
+advance_expression = "combat_state == 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jp4in"]
 advance_mode = 2
-advance_expression = "combat_state == 1"
+advance_expression = "combat_state == 0"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_va3bh"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ge78r"]
 advance_mode = 2
 advance_expression = "combat_state == 2"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lnkdj"]
+advance_mode = 2
+advance_expression = "combat_state == 3"
+
 [resource]
+states/End/position = Vector2(979.2, 100)
+states/Ground/node = SubResource("AnimationNodeStateMachine_fhhnb")
+states/Ground/position = Vector2(487.99997, 99.2)
 states/enemy_anim_Attack/node = SubResource("AnimationNodeAnimation_ni0ta")
-states/enemy_anim_Attack/position = Vector2(519.99994, -11.261141)
+states/enemy_anim_Attack/position = Vector2(487.73117, 7.1388593)
+states/enemy_anim_Death/node = SubResource("AnimationNodeAnimation_v5ei8")
+states/enemy_anim_Death/position = Vector2(718.8, 101.712)
 states/enemy_anim_Hurt/node = SubResource("AnimationNodeAnimation_8obv6")
-states/enemy_anim_Hurt/position = Vector2(508.00003, 203.14285)
-states/enemy_anim_Idle/node = SubResource("AnimationNodeAnimation_v5ei8")
-states/enemy_anim_Idle/position = Vector2(415.7143, 98.46938)
-states/enemy_anim_Walk/node = SubResource("AnimationNodeAnimation_jp4in")
-states/enemy_anim_Walk/position = Vector2(643.1429, 100.67347)
-transitions = ["Start", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_ge78r"), "enemy_anim_Idle", "enemy_anim_Walk", SubResource("AnimationNodeStateMachineTransition_lnkdj"), "enemy_anim_Walk", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_u7ixa"), "enemy_anim_Idle", "enemy_anim_Attack", SubResource("AnimationNodeStateMachineTransition_wstfp"), "enemy_anim_Attack", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_ni0ta"), "enemy_anim_Hurt", "enemy_anim_Idle", SubResource("AnimationNodeStateMachineTransition_8obv6"), "enemy_anim_Idle", "enemy_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_v5ei8"), "enemy_anim_Walk", "enemy_anim_Attack", SubResource("AnimationNodeStateMachineTransition_jp4in"), "enemy_anim_Walk", "enemy_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_va3bh")]
-graph_offset = Vector2(166, -58)
+states/enemy_anim_Hurt/position = Vector2(488.34174, 196.74286)
+transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_ni0ta"), "Ground", "enemy_anim_Attack", SubResource("AnimationNodeStateMachineTransition_8obv6"), "enemy_anim_Attack", "Ground", SubResource("AnimationNodeStateMachineTransition_v5ei8"), "enemy_anim_Hurt", "Ground", SubResource("AnimationNodeStateMachineTransition_jp4in"), "Ground", "enemy_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_ge78r"), "Ground", "enemy_anim_Death", SubResource("AnimationNodeStateMachineTransition_lnkdj")]
+graph_offset = Vector2(86, -28)

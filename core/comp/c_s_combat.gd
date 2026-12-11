@@ -1,7 +1,7 @@
 extends AnimationTree
 class_name CombatComp
 
-# 子组件
+# 需要依赖的组件
 @onready var chara_body : MotionBody = $"../MotionBody"
 @onready var stats_comp : StatsComp = $StatsComp
 @onready var attack_comp : AttackComp = $"../MotionBody/AttackComp"
@@ -82,7 +82,7 @@ func excute_death() -> void:
 func _ready() -> void:
 	
 	#连接攻击和受击信号
-	attack_comp.start_attack.connect(excute_attack)
+	attack_comp.attack_start.connect(excute_attack)
 	hurt_comp.start_hurt.connect(excute_hurt)
 	stats_comp.death.connect(excute_death)
 	

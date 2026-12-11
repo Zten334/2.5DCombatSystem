@@ -22,8 +22,10 @@ func to_idle() -> bool:
 	
 func to_attack() -> bool:
 	#当目标距离自身足够近的时候，进入攻击状态
-	if motion_body.global_position.distance_to(target.global_position) <= 1:
-		return true
+	var dis = motion_body.global_position - target.global_position
+	
+	if dis.length() <= 1:
+		return (motion_body.is_right == (dis.x <= 0))
 	return false
 #------------------------------------------------
 

@@ -119,4 +119,4 @@ states/player_anim_Death/position = Vector2(589.7143, -158.05199)
 states/player_anim_Hurt/node = SubResource("AnimationNodeAnimation_cpjiw")
 states/player_anim_Hurt/position = Vector2(346.06506, 90.49455)
 transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_wof75"), "Ground", "Jump", SubResource("AnimationNodeStateMachineTransition_on5rp"), "Jump", "Ground", SubResource("AnimationNodeStateMachineTransition_mx7ug"), "Ground", "player_anim_Attack_1", SubResource("AnimationNodeStateMachineTransition_5edw0"), "player_anim_Attack_1", "Ground", SubResource("AnimationNodeStateMachineTransition_hsd5j"), "player_anim_Hurt", "Ground", SubResource("AnimationNodeStateMachineTransition_qbggj"), "Ground", "player_anim_Hurt", SubResource("AnimationNodeStateMachineTransition_cns4u"), "Jump", "player_anim_Attack_1", SubResource("AnimationNodeStateMachineTransition_jgxhy"), "player_anim_Attack_1", "Jump", SubResource("AnimationNodeStateMachineTransition_xa4h2"), "Ground", "player_anim_Death", SubResource("AnimationNodeStateMachineTransition_ck712")]
-graph_offset = Vector2(27, -250)
+graph_offset = Vector2(-147, -173)

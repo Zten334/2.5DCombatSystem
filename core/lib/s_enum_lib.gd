@@ -15,3 +15,22 @@ enum CombatState{
 	HURT = 2,
 	DEATH = 3
 }
+
+#某个效果所影响的属性
+enum EffectAttri{
+	ATTACK = 0,
+	DEFENSE = 1,
+	HP = 2,
+	MAX_HP = 3
+}
+#效果生效类型
+enum EffectType{
+	INSTANT = 0,  #瞬发
+	CONTAIN = 1,  #维持	
+}
+
+#效果的value类型
+enum EffectValue{
+	CONST = 0,   #常量
+	PROPOTION = 1 #比例
+}

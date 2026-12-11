@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dkaardx82v21a"]
 
-[ext_resource type="Script" uid="uid://l7das2l6ym4u" path="res://scenes/ecs/test.gd" id="1_xv3a7"]
+[ext_resource type="Script" uid="uid://l7das2l6ym4u" path="res://scenes/small/sanghunling.gd" id="1_xv3a7"]
 [ext_resource type="PackedScene" uid="uid://dburn85r06xvb" path="res://ui/2d/player_ui.tscn" id="2_einyf"]
 [ext_resource type="Script" uid="uid://dlqwuxwvl56dk" path="res://core/system/s_s_combat.gd" id="2_tiyuw"]
 [ext_resource type="PackedScene" uid="uid://cpieqthvhklw8" path="res://ctr/ai_sm_base.tscn" id="2_txlwf"]
-[ext_resource type="PackedScene" uid="uid://c4mf0jo2evrot" path="res://scenes/ecs/ecs_test.tscn" id="3_fbpsh"]
+[ext_resource type="PackedScene" uid="uid://c4mf0jo2evrot" path="res://scenes/chra/player.tscn" id="3_fbpsh"]
 [ext_resource type="PackedScene" uid="uid://bpieicuxer37w" path="res://scenes/chra/enemy.tscn" id="3_khul0"]
 [ext_resource type="MeshLibrary" uid="uid://d28qfxawfcut7" path="res://res/grid/gm_01.res" id="3_xv3a7"]
 [ext_resource type="Texture2D" uid="uid://d2bef10hlnc8k" path="res://assets/textures/sprites/AnimatedAutum.png" id="4_xv3a7"]
