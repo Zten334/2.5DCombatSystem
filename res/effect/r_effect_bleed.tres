@@ -1,11 +1,17 @@
 [gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://c8h3f1mgfeeo7"]
 
 [ext_resource type="Script" uid="uid://dqydugmvvadw8" path="res://core/res/r_s_effect.gd" id="1_uxuq2"]
+[ext_resource type="Texture2D" uid="uid://doc3hy1ak3o7b" path="res://assets/ui/32x32-Tilesheet.png" id="2_13kx2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eck4x"]
+atlas = ExtResource("2_13kx2")
+region = Rect2(105, 232, 14, 17)
 
 [resource]
 script = ExtResource("1_uxuq2")
 name = "Bleed"
-attri = 2
+type = 1
 value_type = 1
-value = 0.1
+value = -0.002
+ui = SubResource("AtlasTexture_eck4x")
 metadata/_custom_type_script = "uid://dqydugmvvadw8"

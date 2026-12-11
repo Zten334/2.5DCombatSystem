@@ -2,6 +2,12 @@ extends Node
 class_name StatsComp
 
 
+
+#子组件
+@onready var effect_timer : Timer = $EffectTimer
+
+#------------------------------------------------
+
 #信号
 signal death
 
@@ -13,11 +19,9 @@ signal death
 #生命值，最大不超过一
 var hp : float = 0 :
 	set(value):
+		hp = clamp(value,0,chara_data.max_hp)
 		if value <= 0:
 			death.emit()
-			hp = 0
-		else:
-			hp = value
 
 #攻击力
 var attack : float = 0
@@ -27,32 +31,63 @@ var defense : float = 0
 #------------------------------------------------
 
 
-#buff字典
-var effects : Dictionary[EffectData,float]
+#effect字典
+@export var effects : Dictionary[EffectData,float]
 
 #------------------------------------------------
 
 
 #效果处理函数
-func apply_instant(effect_attr:StatsLib.EffectAttri,effect_value:StatsLib.EffectValue,value:float) -> void:
-	match effect_attr:
-		StatsLib.EffectAttri.ATTACK:
-			attack += StatsLib.get_effect_value(attack,effect_value,value)
-		StatsLib.EffectAttri.DEFENSE:
-			defense += StatsLib.get_effect_value(defense,effect_value,value)
-		StatsLib.EffectAttri.HP:
-			hp += StatsLib.get_effect_value(hp,effect_value,value)
-
 
 func add_effect(effect:EffectData,duration:float) -> void:
+	if effect == null:
+		print("no effect data!")
+		return
+	
 	match effect.type:
-		StatsLib.EffectType.INSTANT:
-			apply_instant(effect.attri,effect.value_type,effect.value)
-		StatsLib.EffectType.CONTAIN:
-			pass
-
+		#瞬间改变血量，如治疗
+		StatsLib.EffectType.HP_INSTANT:
+			hp += StatsLib.get_effect_value(
+				hp,effect.value_type,effect.value
+				)
+		#持续更改血量的话，将effect加入到效果字典中
+		StatsLib.EffectType.HP_OVERTIME:
+			effects[effect] = duration
+		
+		#改变其他属性，如攻击或者防御
+		StatsLib.EffectType.ATTACK_CHANGE:
+			#先改变一次
+			attack += StatsLib.get_effect_value(
+				attack,effect.value_type,effect.value
+				)
+			#加入到效果字典里，时间到期时可以重新改回来
+			effects[effect] = duration
+			print(owner.name," has enhance his attack!")
 		
 
+#效果判断的函数
+func _on_effect_timeout() -> void:
+	for effect in effects.keys():
+		effects[effect] -= StatsLib.effect_time
+		match effect.type:
+			StatsLib.EffectType.HP_OVERTIME:
+				#持续扣血，默认流失最大生命值的血量
+				hp += StatsLib.get_effect_value(
+				chara_data.max_hp,
+				effect.value_type,
+				effect.value
+				)
+			StatsLib.EffectType.ATTACK_CHANGE:
+				#如果持续时间到了，就减去要叠加的效果
+				if effects[effect] <= 0:
+					attack -= StatsLib.get_effect_value(
+				attack,effect.value_type,effect.value
+				)
+					
+		#将到时间的抹去
+		if effects[effect] <= 0:
+			effects.erase(effect)
+			print(owner.name," has end the effect ",effect.name)
 
 
 #------------------------------------------------
@@ -79,6 +114,12 @@ func _ready() -> void:
 	hp = chara_data.max_hp
 	attack = chara_data.base_attack
 	defense = chara_data.base_defense
+	
+	#配置计时器,自动重启
+	effect_timer.timeout.connect(_on_effect_timeout)
+	effect_timer.wait_time = StatsLib.effect_time
+	effect_timer.one_shot = false
+	effect_timer.start()
 	
 
 #------------------------------------------------

@@ -38,7 +38,8 @@ func _check_hit() -> void:
 
 #运用效果，同时提供时长参数
 func _apply_effect(
-	effect : EffectData,duration : float
+	effect : EffectData,duration : float,
+	is_self : bool = false,all_apply : bool = true
 	) -> void:
 	for area in get_overlapping_areas():
 		#如果是hurtcomp且二者阵营不同，则进行伤害判定

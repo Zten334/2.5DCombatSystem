@@ -3,17 +3,13 @@ class_name StatsLib
 
 
 
-#某个效果所影响的属性
-enum EffectAttri{
-	ATTACK = 0,
-	DEFENSE = 1,
-	HP = 2,
-	MAX_HP = 3
-}
 #效果生效类型
 enum EffectType{
-	INSTANT = 0,  #瞬发
-	CONTAIN = 1,  #维持	
+	HP_INSTANT = 0,     #瞬间改变血量
+	HP_OVERTIME = 1,    #持续改变血量
+	MAX_HP_CHANGE = 2,  #最大生命值改变
+	ATTACK_CHANGE = 3,  #攻击力改变
+	DEFENSE_CHANGE = 4, #防御力改变
 }
 
 #效果的value类型
@@ -22,6 +18,8 @@ enum EffectValue{
 	PROPOTION = 1 #比例
 }
 
+#效果结算的时间间隔
+static var effect_time : float = 0.1
 
 #获取一个子组件的数值组件
 static func get_stats_comp(comp) -> StatsComp:

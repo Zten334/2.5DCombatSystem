@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bc6hgtfuj5u38" path="res://core/comp/c_s_motion_body.gd" id="2_rotkq"]
 [ext_resource type="Script" uid="uid://bh6uaw6jpmurb" path="res://core/tool/t_s_anim.gd" id="3_a5mpc"]
 [ext_resource type="Resource" uid="uid://cedifnfy5ve6g" path="res://res/combat/stats/r_player.tres" id="4_slu8d"]
+[ext_resource type="Script" uid="uid://dqydugmvvadw8" path="res://core/res/r_s_effect.gd" id="6_dnmpe"]
 [ext_resource type="Script" uid="uid://dvia65opg5gu2" path="res://core/comp/c_s_attack.gd" id="7_bfigs"]
 [ext_resource type="Resource" uid="uid://c8h3f1mgfeeo7" path="res://res/effect/r_effect_bleed.tres" id="8_5ovyd"]
 [ext_resource type="Script" uid="uid://c5ui08utd0ay7" path="res://core/comp/c_s_hurt.gd" id="8_42ur6"]
@@ -435,6 +436,11 @@ script = ExtResource("2_b4v53")
 [node name="StatsComp" type="Node" parent="CombatComp" unique_id=720157080]
 script = ExtResource("2_4id4y")
 chara_data = ExtResource("4_slu8d")
+effects = Dictionary[ExtResource("6_dnmpe"), float]({
+ExtResource("8_5ovyd"): 4.0
+})
+
+[node name="EffectTimer" type="Timer" parent="CombatComp/StatsComp" unique_id=1602869914]
 
 [node name="MotionBody" type="CharacterBody3D" parent="." unique_id=1453183665 groups=["player"]]
 script = ExtResource("2_rotkq")

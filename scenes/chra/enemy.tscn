@@ -240,6 +240,8 @@ script = ExtResource("2_dgv2h")
 chara_data = ExtResource("4_goa6u")
 metadata/_custom_type_script = "uid://bn7qojiuca8ks"
 
+[node name="EffectTimer" type="Timer" parent="CombatComp/StatsComp" unique_id=1547217528]
+
 [node name="MotionBody" type="CharacterBody3D" parent="." unique_id=681978208]
 script = ExtResource("1_lacij")
 max_speed_x = 3.0
@@ -256,7 +258,7 @@ pixel_size = 0.0625
 texture_filter = 0
 sprite_frames = ExtResource("2_c20ck")
 animation = &"Idle"
-frame = 3
+frame = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MotionBody/AnimatedSprite3D" unique_id=878137437]
 root_node = NodePath("../..")
