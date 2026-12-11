@@ -5,9 +5,9 @@ class_name EffectData
 
 @export var name : String
 
-@export var attri : StateLib.EffectAttri
-@export var type : StateLib.EffectType
-@export var value_type : StateLib.EffectValue
+@export var attri : StatsLib.EffectAttri
+@export var type : StatsLib.EffectType
+@export var value_type : StatsLib.EffectValue
 @export var value : float
 
 @export var is_self : bool

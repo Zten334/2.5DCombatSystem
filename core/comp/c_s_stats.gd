@@ -34,13 +34,24 @@ var effects : Dictionary[EffectData,float]
 
 
 #效果处理函数
+func apply_instant(effect_attr:StatsLib.EffectAttri,effect_value:StatsLib.EffectValue,value:float) -> void:
+	match effect_attr:
+		StatsLib.EffectAttri.ATTACK:
+			attack += StatsLib.get_effect_value(attack,effect_value,value)
+		StatsLib.EffectAttri.DEFENSE:
+			defense += StatsLib.get_effect_value(defense,effect_value,value)
+		StatsLib.EffectAttri.HP:
+			hp += StatsLib.get_effect_value(hp,effect_value,value)
 
-func apply_effect(delta : float) -> void:
-	for effect in effects.keys():
-		effects[effect] -= delta
-		if effects[effect] <= 0:
-			effects.erase(effect)
-			
+
+func add_effect(effect:EffectData,duration:float) -> void:
+	match effect.type:
+		StatsLib.EffectType.INSTANT:
+			apply_instant(effect.attri,effect.value_type,effect.value)
+		StatsLib.EffectType.CONTAIN:
+			pass
+
+		
 
 
 
