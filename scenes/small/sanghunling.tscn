@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bpieicuxer37w" path="res://scenes/chra/enemy.tscn" id="3_khul0"]
 [ext_resource type="MeshLibrary" uid="uid://d28qfxawfcut7" path="res://res/grid/gm_01.res" id="3_xv3a7"]
 [ext_resource type="Texture2D" uid="uid://d2bef10hlnc8k" path="res://assets/textures/sprites/AnimatedAutum.png" id="4_xv3a7"]
+[ext_resource type="PackedScene" uid="uid://t7856ir3n3mo" path="res://ui/3d/chara_ui.tscn" id="6_fk32l"]
 [ext_resource type="Script" uid="uid://b87o338akwuvv" path="res://core/system/s_s_ui.gd" id="8_8ll37"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_khul0"]
@@ -162,12 +163,16 @@ sprite_frames = SubResource("SpriteFrames_7aahq")
 autoplay = "default"
 frame_progress = 0.20042601
 
-[node name="UIManager" type="Node" parent="." unique_id=792456794 node_paths=PackedStringArray("player_ui", "player")]
+[node name="UIManager" type="Node" parent="." unique_id=792456794 node_paths=PackedStringArray("ui_dic")]
 script = ExtResource("8_8ll37")
-player_ui = NodePath("PlayerUi")
-player = NodePath("../CombatSystem/BeginPos")
+ui_dic = {
+NodePath("../CombatSystem/BeginPos"): NodePath("PlayerUi"),
+NodePath("../CombatSystem/Enemy"): NodePath("CharaUI")
+}
 
 [node name="PlayerUi" parent="UIManager" unique_id=557500649 instance=ExtResource("2_einyf")]
+
+[node name="CharaUI" parent="UIManager" unique_id=1975610757 instance=ExtResource("6_fk32l")]
 
 [node name="CombatSystem" type="Node" parent="." unique_id=309065465 node_paths=PackedStringArray("combat_charas")]
 script = ExtResource("2_tiyuw")

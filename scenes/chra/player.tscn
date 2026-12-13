@@ -413,8 +413,7 @@ _data = {
 }
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_puytk"]
-dof_blur_far_enabled = true
-dof_blur_far_distance = 8.0
+dof_blur_far_distance = 20.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 1.0
 
@@ -468,9 +467,9 @@ libraries/player_anim = SubResource("AnimationLibrary_puytk")
 autoplay = &"a_lib_cb_new/test_attack_02"
 
 [node name="Camera3D" type="Camera3D" parent="MotionBody" unique_id=1090759775]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 3, 4)
+transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 3, 5.0912504)
 attributes = SubResource("CameraAttributesPractical_puytk")
-fov = 100.0
+fov = 95.0
 
 [node name="VersionComp" type="Area3D" parent="MotionBody" unique_id=346107736]
 visible = false
@@ -498,6 +497,9 @@ shape = SubResource("SphereShape3D_3udew")
 
 [node name="HPAnchor" type="Marker3D" parent="MotionBody" unique_id=1061489720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4469523, 0)
+
+[node name="HPChangeAnchor" type="Marker3D" parent="MotionBody" unique_id=1326061781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0041143894, 1.7512938, 0)
 
 [node name="Node" type="Node" parent="." unique_id=1142280665 node_paths=PackedStringArray("target_chara")]
 script = ExtResource("3_a5mpc")

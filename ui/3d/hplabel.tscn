@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bwms480yd7t47"]
+
+[ext_resource type="Script" uid="uid://bxtlu0g10c2as" path="res://core/ui/e_s_ui_hpnumber.gd" id="1_enoj2"]
+
+[node name="HpLabel" type="Label3D" unique_id=1460115624]
+billboard = 1
+texture_filter = 0
+modulate = Color(1, 0, 0, 1)
+text = "1232321"
+font_size = 24
+outline_size = 4
+script = ExtResource("1_enoj2")

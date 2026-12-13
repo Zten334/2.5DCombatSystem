@@ -1,4 +1,4 @@
-extends Control
+extends Node
 class_name UIBase
 #需要对其的组件
 
@@ -14,8 +14,10 @@ func _ui_update(delta) -> void:
 
 
 #基本函数
+#后于所有其他节点
 func _ready() -> void:
-	pass
+	await get_tree().process_frame
+	
 func _process(delta: float) -> void:
 	_ui_update(delta)
 #------------------------------------------------

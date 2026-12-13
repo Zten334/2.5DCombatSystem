@@ -2,16 +2,15 @@ extends Node
 class_name StatsComp
 
 
-
-#子组件
-@onready var effect_timer : Timer = $EffectTimer
-
-#------------------------------------------------
-
 #信号
-signal death
 
+#死亡信号
+signal death
+#血量改变信号
+signal hp_change(float)
 #------------------------------------------------
+
+
 
 #数值
 @export var chara_data : CharacterStats
@@ -19,6 +18,9 @@ signal death
 #生命值，最大不超过一
 var hp : float = 0 :
 	set(value):
+		#如果血量发生了改变，就发送信号
+		if value != hp :
+			hp_change.emit(hp,value)
 		hp = clamp(value,0,chara_data.max_hp)
 		if value <= 0:
 			death.emit()
@@ -28,6 +30,8 @@ var attack : float = 0
 
 #防御力
 var defense : float = 0
+
+
 #------------------------------------------------
 
 
@@ -35,7 +39,11 @@ var defense : float = 0
 @export var effects : Dictionary[EffectData,float]
 
 #------------------------------------------------
-
+#子组件
+@onready var effect_timer : Timer = $EffectTimer
+@onready var hp_bar_anchor : Marker3D = $"../../MotionBody/HPAnchor"
+@onready var hp_change_anchor : Marker3D = $"../../MotionBody/HPChangeAnchor"
+#------------------------------------------------
 
 #效果处理函数
 
@@ -58,7 +66,7 @@ func add_effect(effect:EffectData,duration:float) -> void:
 		StatsLib.EffectType.ATTACK_CHANGE:
 			#先改变一次
 			attack += StatsLib.get_effect_value(
-				attack,effect.value_type,effect.value
+				chara_data.base_attack,effect.value_type,effect.value
 				)
 			#加入到效果字典里，时间到期时可以重新改回来
 			effects[effect] = duration
@@ -81,7 +89,7 @@ func _on_effect_timeout() -> void:
 				#如果持续时间到了，就减去要叠加的效果
 				if effects[effect] <= 0:
 					attack -= StatsLib.get_effect_value(
-				attack,effect.value_type,effect.value
+				chara_data.base_attack,effect.value_type,effect.value
 				)
 					
 		#将到时间的抹去
@@ -95,8 +103,12 @@ func _on_effect_timeout() -> void:
 #向UI开放的接口
 
 #获取hp条的锚点
-func get_hp_anchor() -> Marker3D:
-	return null
+func get_hp_anchor_pos() -> Vector3:
+	return hp_bar_anchor.global_position
+
+#获取受伤数字显示的锚点
+func get_hp_change_anchor_pos() -> Vector3:
+	return hp_change_anchor.global_position
 
 #获取当前hp的百分比
 func get_hp_ratio() -> float:

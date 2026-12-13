@@ -2,13 +2,8 @@ extends Node
 class_name UIManager
 
 
-#玩家UI
-@export var player_ui : PlayerUI
-#当前主角
-@export var player : BattleChara
-#普通角色UI
-@export var normal_ui : Array[UIBase]
-
+#UI字典
+@export var ui_dic : Dictionary[BattleChara,UIBase]
 
 
 #------------------------------------------------
@@ -17,7 +12,11 @@ class_name UIManager
 func _ready() -> void:
 	#等待其他角色初始化
 	await get_tree().process_frame
-	player_ui.owner_stats_comp = player.get_combat_comp().get_stats_comp()
+	#对角色进行UI配对
+	for chara in ui_dic.keys():
+		ui_dic[chara].owner_stats_comp = chara.get_combat_comp().get_stats_comp()
+		if ui_dic[chara] is CharaUI:
+			ui_dic[chara].owner_stats_comp.hp_change.connect(ui_dic[chara]._on_hp_change)
 
 
 func _process(delta: float) -> void:

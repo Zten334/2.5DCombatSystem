@@ -30,15 +30,15 @@ func _excute_damage(attacker : AttackComp,hitter : HurtComp,is_const:bool,value:
 	var hitter_stats : StatsComp = StatsLib.get_stats_comp(hitter)
 	
 	#获取攻击者的攻击数值和被攻击者的防御数值
-	var damage = attacker.attack
-	var defense = hitter.defense
+	var damage = attacker_stats.attack
+	var defense = hitter_stats.defense
 	
 	#计算伤害
 	damage = StatsLib.caculate_damage(damage,defense)
 	#打印伤害
 	print("damage is ",damage)
 	#应用伤害
-	hitter.hp -= damage
+	hitter_stats.hp -= damage
 #------------------------------------------------
 
 #执行一次效果应用
