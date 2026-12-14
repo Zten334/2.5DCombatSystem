@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="2.5DCombat"
-run/main_scene="uid://d3s26vjovut5s"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
@@ -28,13 +27,10 @@ SoundManager="*uid://b1g8dobi6ysc5"
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/chara_ctr2.5D/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
-
 [file_customization]
 
 folder_colors={
+"res://ani/": "yellow",
 "res://assets/": "gray",
 "res://core/": "orange",
 "res://core/comp/": "yellow",
@@ -46,7 +42,8 @@ folder_colors={
 "res://core/tool/": "pink",
 "res://res/": "teal",
 "res://scenes/": "purple",
-"res://sound/": "green"
+"res://sound/": "green",
+"res://ui/": "orange"
 }
 
 [global_group]
