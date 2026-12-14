@@ -48,7 +48,7 @@ func _excute_effect(attacker : AttackComp,hitter : HurtComp,effect : EffectData,
 	var attacker_stats : StatsComp = StatsLib.get_stats_comp(attacker)
 	var hitter_stats : StatsComp = StatsLib.get_stats_comp(hitter)
 	
-	
+	hitter_stats.add_effect(effect,duration)
 	
 	
 	

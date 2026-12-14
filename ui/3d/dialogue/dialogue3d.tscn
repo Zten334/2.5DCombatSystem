@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bcvd8dd2go0bp"]
+
+[ext_resource type="Script" uid="uid://b0he3xuuxj8nj" path="res://core/dialogue/d_s_base.gd" id="1_nm1wt"]
+[ext_resource type="Script" uid="uid://q5v6sjj3nvy3" path="res://core/system/s_s_dialogue.gd" id="2_mgn5a"]
+[ext_resource type="Texture2D" uid="uid://doc3hy1ak3o7b" path="res://assets/ui/32x32-Tilesheet.png" id="2_surjs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdrfc"]
+atlas = ExtResource("2_surjs")
+region = Rect2(0, 320, 64, 32)
+
+[node name="Dialogue3D" type="Label3D" unique_id=2116819830]
+billboard = 1
+texture_filter = 0
+render_priority = 2
+outline_render_priority = 1
+autowrap_mode = 3
+script = ExtResource("1_nm1wt")
+
+[node name="BackGround" type="Sprite3D" parent="." unique_id=739103197]
+transform = Transform3D(4.1274867, 0, 0, 0, 3.4167442, 0, 0, 0, 1, 0, 0, 0)
+billboard = 1
+texture_filter = 0
+texture = SubResource("AtlasTexture_xdrfc")
+
+[node name="TypeTimer" type="Timer" parent="." unique_id=1570494831]
+wait_time = 0.05
+autostart = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=316582514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.99224126)
+
+[node name="Node" type="Node" parent="." unique_id=1725740489]
+script = ExtResource("2_mgn5a")
+dialogues = Array[String](["九年来，我只是不敢见你。", "我在江湖上有无数仇家。他们若是知道了你我的关系，我怕 ......你有一天也要死于他们之手。"])

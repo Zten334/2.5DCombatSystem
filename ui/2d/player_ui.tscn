@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dburn85r06xvb"]
 
-[ext_resource type="Script" uid="uid://bw7l00qwsbfqt" path="res://core/ui/e_s_ui_player.gd" id="1_2n0og"]
+[ext_resource type="Script" uid="uid://bw7l00qwsbfqt" path="res://core/ui/ui_s_player.gd" id="1_2n0og"]
 [ext_resource type="Texture2D" uid="uid://doc3hy1ak3o7b" path="res://assets/ui/32x32-Tilesheet.png" id="1_pnvsi"]
 [ext_resource type="Texture2D" uid="uid://bj16wsdrmrjro" path="res://assets/FREE_Knight 2D Pixel Art v1.2/Sprites/IDLE.png" id="2_m6p3d"]
 

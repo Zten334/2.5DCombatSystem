@@ -18,12 +18,15 @@ signal hp_change(float)
 #生命值，最大不超过一
 var hp : float = 0 :
 	set(value):
-		#如果血量发生了改变，就发送信号
-		if value != hp :
-			hp_change.emit(hp,value)
-		hp = clamp(value,0,chara_data.max_hp)
 		if value <= 0:
 			death.emit()
+		#如果血量发生了改变，就发送信号
+		elif value != hp:
+			hp_change.emit(hp,value)
+		
+		hp = clamp(value,0,chara_data.max_hp)
+		
+		
 
 #攻击力
 var attack : float = 0

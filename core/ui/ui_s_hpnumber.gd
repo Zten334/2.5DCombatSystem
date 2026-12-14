@@ -19,7 +19,6 @@ func _ready() -> void:
 	font_size = 48
 	outline_size = 12
 	modulate = Color.RED
-	print(name,"has been create")
 
 func _process(delta: float) -> void:
 	pass

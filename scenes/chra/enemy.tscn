@@ -272,7 +272,7 @@ pixel_size = 0.0625
 texture_filter = 0
 sprite_frames = ExtResource("2_c20ck")
 animation = &"Idle"
-frame = 3
+frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MotionBody/AnimatedSprite3D" unique_id=878137437]
 root_node = NodePath("../..")

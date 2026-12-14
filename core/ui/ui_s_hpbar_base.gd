@@ -1,5 +1,5 @@
 extends Node
-class_name UIBase
+class_name HPBarUI
 #需要对其的组件
 
 #数值组件

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwms480yd7t47"]
 
-[ext_resource type="Script" uid="uid://bxtlu0g10c2as" path="res://core/ui/e_s_ui_hpnumber.gd" id="1_enoj2"]
+[ext_resource type="Script" uid="uid://bxtlu0g10c2as" path="res://core/ui/ui_s_hpnumber.gd" id="1_enoj2"]
 
 [node name="HpLabel" type="Label3D" unique_id=1460115624]
 billboard = 1

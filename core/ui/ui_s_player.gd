@@ -1,4 +1,4 @@
-extends UIBase
+extends HPBarUI
 class_name PlayerUI
 
 
