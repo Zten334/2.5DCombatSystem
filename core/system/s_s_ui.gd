@@ -3,7 +3,7 @@ class_name UIManager
 
 
 #UI字典
-@export var ui_dic : Dictionary[BattleChara,UIBase]
+@export var ui_dic : Dictionary[BattleChara,HPBarUI]
 
 
 #------------------------------------------------
