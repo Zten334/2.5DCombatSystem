@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameCharaData" format=3 uid="uid://duektdbp1wuqr"]
+
+[ext_resource type="Script" uid="uid://bip5iimvve4wr" path="res://core/res/npc/r_s_npc.gd" id="1_i874x"]
+
+[resource]
+script = ExtResource("1_i874x")
+name = &"常襄玲"
+strength = 10.0
+sword_degree = 100.0
+metadata/_custom_type_script = "uid://bip5iimvve4wr"
